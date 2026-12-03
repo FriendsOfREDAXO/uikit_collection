@@ -1,5 +1,9 @@
 # Changelog
 
+## [6.0.1]
+
+- README: deutlicher Hinweis, dass Version 6 nicht mit früheren Versionen kompatibel ist; Screenshots der Fragmente, Formulare und Komponenten.
+
 ## [6.0.0] – UIkit Collection Neo
 
 Neuanfang. **Bricht mit Version 5.**
