@@ -1,0 +1,10 @@
+uikit_collection_form_required = (Pflichtfeld)
+uikit_collection_form_errors_one = Bitte prüfen Sie diese Angabe:
+uikit_collection_form_errors_many = Bitte prüfen Sie diese {count} Angaben:
+uikit_collection_form_live_required = Bitte füllen Sie „{label}“ aus.
+uikit_collection_form_live_required_check = Bitte bestätigen Sie „{label}“.
+uikit_collection_form_live_email = Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.
+uikit_collection_pagination_label = Seiten
+uikit_collection_pagination_page = Seite
+uikit_collection_pagination_prev = Vorherige Seite
+uikit_collection_pagination_next = Nächste Seite
