@@ -1,6 +1,0 @@
-:not(pre) > code,
-:not(pre) > kbd,
-:not(pre) > samp {
-    background: inherit!important;
-    white-space: inherit!important;
-}
