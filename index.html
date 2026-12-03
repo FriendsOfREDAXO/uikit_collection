@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIkit Collection Neo – Demo</title>
+<meta name="description" content="Demo der Fragmente, YForm-Vorlagen und Komponenten von UIkit Collection Neo für REDAXO 5.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.23.10/dist/css/uikit.min.css">
+<link rel="stylesheet" href="assets/uikit-forms.css">
+<link rel="stylesheet" href="assets/uikit-neo.css">
+<style>.demo-head{background:#f8f8f8;border-bottom:1px solid #e5e5e5} code{white-space:nowrap}</style>
+</head>
+<body>
+<header class="demo-head uk-section uk-section-small">
+<div class="uk-container">
+<h1 class="uk-margin-small-bottom">UIkit Collection Neo</h1>
+<p class="uk-text-lead uk-margin-small-top">Fragmente für UIkit-Komponenten, barrierefreie YForm-Formulare und Komponenten, die UIkit fehlt – ein AddOn für REDAXO 5.</p>
+<p>Diese Seite zeigt die Ausgabe der Fragmente im UIkit-Standard-Theme. Farben, Abstände und Schriften kommen in eurem Projekt aus eurem Theme.</p>
+<p><a class="uk-button uk-button-primary" href="https://github.com/FriendsOfREDAXO/uikit_collection">Zum Repository und zur Doku</a></p>
+<nav aria-label="Abschnitte"><ul class="uk-subnav uk-subnav-divider uk-margin-remove-bottom"><li><a href="#fragmente">Akkordeon und Tabs</a></li><li><a href="#karten">Karten</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#formular">YForm-Formular „uikit3“</a></li><li><a href="#komponenten">Komponenten</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="uk-container">
+<section id="fragmente" class="uk-section uk-section-small"><h2>Akkordeon und Tabs</h2><p class="uk-text-muted">Fragmente <code>uikit/accordion</code> und <code>uikit/tabs</code>.</p><div class="uk-grid-large" uk-grid><div class="uk-width-1-2@s"><ul class="uk-list" uk-accordion="toggle: &gt; * &gt; .uk-accordion-title; content: &gt; .uk-accordion-content; multiple: false; collapsible: true; active: 0">
+    <li>
+        <h3 class="uk-margin-remove"><a class="uk-accordion-title" href>Wer kann teilnehmen?</a></h3>
+        <div class="uk-accordion-content"><p>Alle interessierten Teams – die Teilnahme ist kostenfrei.</p></div>
+    </li>
+    <li>
+        <h3 class="uk-margin-remove"><a class="uk-accordion-title" href>Wie melde ich mich an?</a></h3>
+        <div class="uk-accordion-content"><p>Über das Formular unten.</p></div>
+    </li>
+    <li>
+        <h3 class="uk-margin-remove"><a class="uk-accordion-title" href>Gibt es ein Zertifikat?</a></h3>
+        <div class="uk-accordion-content"><p>Ja, nach Abschluss.</p></div>
+    </li>
+</ul>
+</div><div class="uk-width-1-2@s"><div class="">
+    <ul class="uk-tab" uk-tab="connect: #tabs-1-66456a; active: 0">
+        <li><a href>Überblick</a></li>
+        <li><a href>Termine</a></li>
+        <li><a href>Downloads</a></li>
+    </ul>
+    <div id="tabs-1-66456a" class="uk-switcher uk-margin">
+        <div><p>Tabs mit <code>uk-tab</code> und Switcher – Rollen und Zustände setzt UIkit.</p></div>
+        <div><p>…</p></div>
+        <div><p>…</p></div>
+    </div>
+</div>
+</div></div></section><section id="karten" class="uk-section uk-section-small"><h2>Karten</h2><p class="uk-text-muted">Fragment <code>uikit/card</code> – ohne <code>link_text</code> ist die ganze Karte über einen einzigen Link im Titel klickbar.</p><div class="uk-child-width-1-3@m uk-grid-match" uk-grid><div><article class="uk-card uk-card-default uk-card-hover uk-position-relative">
+    <div class="uk-card-media-top"><img src="https://picsum.photos/id/1011/800/450" alt="" loading="lazy" class="uk-width-1-1"></div>
+    <div class="uk-card-body">
+        <h3 class="uk-card-title"><a class="uk-link-reset" href="#">Ganze Karte verlinkt<span class="uk-position-cover" aria-hidden="true"></span></a></h3>
+        <p class="uk-text-meta uk-margin-remove-top">3. Dezember 2026</p>
+        <p>Ohne <code>link_text</code> ist die Karte über einen einzigen Link im Titel klickbar.</p>    </div>
+</article>
+</div><div><article class="uk-card uk-card-primary">
+    <div class="uk-card-body">
+        <div class="uk-card-badge uk-label">Neu</div>
+        <h3 class="uk-card-title">Mit Weiterlesen</h3>
+        <p>Mit <code>link_text</code> erscheint ein sichtbarer Link.</p>        <p><a class="uk-button uk-button-text" href="#">Mehr erfahren</a></p>
+    </div>
+</article>
+</div><div><article class="uk-card uk-card-default uk-background-muted">
+    <div class="uk-card-body">
+        <h3 class="uk-card-title">Gedämpft</h3>
+        <p>Stile: default, primary, secondary, muted.</p>    </div>
+</article>
+</div></div></section><section id="navigation" class="uk-section uk-section-small"><h2>Navigation, Brotkrumen, Inhaltsverzeichnis, Hinweise</h2><p class="uk-text-muted">Fragmente <code>uikit/nav</code>, <code>uikit/breadcrumb</code>, <code>uikit/toc</code> und <code>uikit/alert</code>.</p><nav aria-label="Brotkrumen" class="">
+    <ul class="uk-breadcrumb">
+        <li><a href="#">Startseite</a></li>
+        <li><a href="#">Angebote</a></li>
+        <li><span aria-current="page">Fortbildungen</span></li>
+    </ul>
+</nav>
+<div uk-grid><div class="uk-width-1-3@s"><nav aria-label="Bereich" class="">
+    <ul class="uk-nav uk-nav-default" uk-nav="multiple: true"><li class="uk-active uk-parent uk-open"><a href="#">Über uns</a><ul class="uk-nav-sub"><li class="uk-active"><a href="#" aria-current="page">Team</a></li><li><a href="#">Vorstand</a></li></ul></li><li class="uk-parent"><a href="#">Angebote</a><ul class="uk-nav-sub"><li><a href="#">Fortbildungen</a></li></ul></li><li><a href="#">Kontakt</a></li></ul>
+</nav>
+</div><div class="uk-width-1-3@s"><nav aria-labelledby="toc-2-f58205" class="">
+    <p class="uk-text-bold" id="toc-2-f58205">Auf dieser Seite</p>
+    <ul class="uk-nav uk-nav-default" uk-scrollspy-nav="closest: li; scroll: true">
+        <li><a href="#s-acc">Akkordeon</a></li>
+        <li><a href="#s-cards">Karten</a></li>
+        <li><a href="#s-form">Formular</a></li>
+    </ul>
+</nav>
+</div><div class="uk-width-1-3@s"><div class="uk-alert-success" uk-alert>
+    <button class="uk-alert-close" type="button" uk-close aria-label="Hinweis schließen"></button>
+    <p class="uk-text-bold uk-margin-small-bottom">Gespeichert</p>
+    <p>Ihre Anmeldung ist eingegangen.</p></div>
+<div class="uk-alert-warning" uk-alert>
+    <p>Die Veranstaltung ist fast ausgebucht.</p></div>
+</div></div></section><section id="formular" class="uk-section uk-section-small"><h2>YForm-Formular „uikit3“</h2><p class="uk-text-muted">So sieht ein Formular nach dem Absenden mit Fehlern aus (vom Server erzeugt, hier statisch). Die Live-Validierung läuft: Feld ausfüllen oder leeren und verlassen.</p><div id="rex-yform" class="yform">
+
+    <form action="#" method="post" id="demo" class="rex-yform uk-form" enctype="multipart/form-data">
+        <div class="yf-errors" id="yform-errors-demo" role="alert" tabindex="-1" aria-labelledby="yform-errors-demo-title"><p class="yf-errors-title" id="yform-errors-demo-title">Bitte prüfen Sie diese 4 Angaben:</p><ul><li><a href="#yform-demo-field-1">Bitte geben Sie Ihren Vornamen an.</a></li><li><a href="#yform-demo-field-3">Bitte geben Sie Ihren Nachnamen an.</a></li><li><a href="#yform-demo-field-5">Bitte geben Sie Ihre E-Mail-Adresse an.</a></li><li><a href="#yform-demo-field-9">Bitte stimmen Sie zu.</a></li></ul></div><script nonce="16590a868543152245435d467a2af8f3">(function(){var e=document.getElementById("yform-errors-demo");if(e){e.focus();e.querySelectorAll("a[href^='#']").forEach(function(a){a.addEventListener("click",function(ev){var t=document.getElementById(a.getAttribute("href").slice(1));if(t){ev.preventDefault();t.focus();t.scrollIntoView({block:"center"});}});});}})();</script>
+        <div class="yf-field is-invalid" id="yform-demo-firstname"><label class="yf-label" for="yform-demo-field-1">Vorname <span class="yf-required" aria-hidden="true">*</span><span class="yf-sr"> (Pflichtfeld)</span></label><input class="yf-input" name="FORM[demo][1]" type="text" id="yform-demo-field-1" value="" aria-invalid="true" aria-describedby="yform-demo-field-1-error" aria-required="true" data-yf-required="Bitte füllen Sie „Vorname“ aus."><p class="yf-error" id="yform-demo-field-1-error"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.25M8 11v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Bitte geben Sie Ihren Vornamen an.</p></div><div class="yf-field is-invalid" id="yform-demo-lastname"><label class="yf-label" for="yform-demo-field-3">Nachname <span class="yf-required" aria-hidden="true">*</span><span class="yf-sr"> (Pflichtfeld)</span></label><input class="yf-input" name="FORM[demo][3]" type="text" id="yform-demo-field-3" value="" aria-invalid="true" aria-describedby="yform-demo-field-3-error" aria-required="true" data-yf-required="Bitte füllen Sie „Nachname“ aus."><p class="yf-error" id="yform-demo-field-3-error"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.25M8 11v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Bitte geben Sie Ihren Nachnamen an.</p></div><div class="yf-field is-invalid" id="yform-demo-email"><label class="yf-label" for="yform-demo-field-5">E-Mail <span class="yf-required" aria-hidden="true">*</span><span class="yf-sr"> (Pflichtfeld)</span></label><input class="yf-input" name="FORM[demo][5]" type="email" id="yform-demo-field-5" value="" aria-invalid="true" aria-describedby="yform-demo-field-5-error" aria-required="true" data-yf-required="Bitte füllen Sie „E-Mail“ aus." data-yf-email="Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de." autocomplete="email"><p class="yf-error" id="yform-demo-field-5-error"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.25M8 11v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Bitte geben Sie Ihre E-Mail-Adresse an.</p></div><div class="yf-field yf-field--select" id="yform-demo-region"><label class="yf-label" for="yform-demo-field-7">Region</label><select id="yform-demo-field-7" name="FORM[demo][7]" class="yf-input yf-select"><option value="Nord" >Nord</option><option value="Mitte" >Mitte</option><option value="Süd" >Süd</option></select></div><div class="yf-field" id="yform-demo-message"><label class="yf-label" for="yform-demo-field-8">Nachricht</label><textarea class="yf-input yf-textarea" name="FORM[demo][8]" id="yform-demo-field-8" rows="6" placeholder="Ihre Nachricht …" maxlength="300" data-uk-counter=""></textarea></div><div class="yf-field yf-field--checkbox is-invalid" id="yform-demo-privacy"><label class="yf-check" for="yform-demo-field-9"><input type="checkbox" id="yform-demo-field-9" name="FORM[demo][9]" value="1" class="yf-checkbox" aria-invalid="true" aria-describedby="yform-demo-field-9-error" aria-required="true" data-yf-required="Bitte bestätigen Sie „Ich stimme der Verarbeitung meiner Daten zu.“."><span>Ich stimme der Verarbeitung meiner Daten zu. <span class="yf-required" aria-hidden="true">*</span><span class="yf-sr"> (Pflichtfeld)</span></span></label><p class="yf-error" id="yform-demo-field-9-error"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.25M8 11v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Bitte stimmen Sie zu.</p></div><div class="yf-actions"><button class="yf-button btn-primary" type="submit" name="FORM[demo][11]" id="yform-demo-field-11-absenden" value="Absenden">Absenden</button></div>
+        
+        
+<input type="hidden" name="FORM[demo][send]" value="1" />
+    </form>
+</div></section><section id="komponenten" class="uk-section uk-section-small"><h2>Komponenten, die UIkit fehlt</h2><p class="uk-text-muted">Auswahl mit Live-Suche (<code>data-uk-combobox</code>, einfach und mehrfach), Passwort anzeigen, Zeichenzähler, Schalter. Mit Tastatur bedienbar.</p>
+<div class="uk-grid" uk-grid><div class="uk-width-1-2@s">
+<label class="uk-form-label" for="land">Bundesland</label><select id="land" class="uk-select" data-uk-combobox data-placeholder="Bundesland suchen …"><option value="">Bitte wählen</option><option>Baden-Württemberg</option><option>Bayern</option><option>Berlin</option><option>Brandenburg</option><option>Bremen</option><option>Hamburg</option><option>Hessen</option><option>Niedersachsen</option></select>
+<div class="uk-margin"><label class="uk-form-label" for="themen">Themen</label><select id="themen" class="uk-select" multiple data-uk-combobox data-placeholder="Themen suchen …"><option selected>Design</option><option selected>Entwicklung</option><option>Barrierefreiheit</option><option>Marketing</option></select></div>
+</div><div class="uk-width-1-2@s">
+<label class="uk-form-label" for="pw">Passwort</label><input id="pw" class="uk-input" type="password" value="geheim123" data-uk-password-toggle>
+<div class="uk-margin"><label class="uk-form-label" for="kurz">Kurzbeschreibung</label><textarea id="kurz" class="uk-textarea" rows="3" maxlength="120" data-uk-counter>Workshop für Redaktionsteams zu barrierefreien Inhalten, mit vielen Praxisbeispielen</textarea></div>
+<label><input type="checkbox" class="ukn-switch" checked> Newsletter abonnieren</label>
+</div></div></section>
+</main>
+<footer class="uk-section uk-section-xsmall uk-text-small uk-text-muted"><div class="uk-container">
+Version 6 ist nicht kompatibel mit früheren Versionen. MIT-Lizenz, Friends Of REDAXO. Bilder: picsum.photos (Unsplash).
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.23.10/dist/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.23.10/dist/js/uikit-icons.min.js"></script>
+<script src="assets/uikit-forms.js"></script>
+<script src="assets/uikit-neo.js"></script>
+<script>document.getElementById('demo')?.addEventListener('submit',function(e){e.preventDefault();});</script>
+</body>
+</html>
