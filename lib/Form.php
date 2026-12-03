@@ -130,13 +130,80 @@ final class Form
             . '</div>';
     }
 
+    /**
+     * Gruppe mehrerer Steuerelemente (z. B. Tag/Monat/Jahr) als <fieldset> mit <legend>
+     */
+    public static function fieldset(object $field, string $controls, string $modifier = ''): string
+    {
+        $classes = ['yf-field', 'yf-group'];
+        if ('' !== $modifier) {
+            $classes[] = 'yf-field--' . $modifier;
+        }
+        if (self::isInvalid($field)) {
+            $classes[] = 'is-invalid';
+        }
+        $aria = self::aria($field);
+        $label = (string) $field->getLabel();
+
+        return '<fieldset class="' . implode(' ', $classes) . '" id="' . $field->getHTMLId() . '"'
+            . (isset($aria['aria-describedby']) ? ' aria-describedby="' . $aria['aria-describedby'] . '"' : '') . '>'
+            . ('' !== $label ? '<legend class="yf-label">' . self::label($label) . '</legend>' : '')
+            . $controls
+            . self::feedback($field)
+            . '</fieldset>';
+    }
+
+    /**
+     * Eingabefeld mit Text davor/danach (YForm „prepend“/„append“, Einheit bei number/integer).
+     * Die Texte werden über aria-describedby mit dem Feld verbunden.
+     *
+     * @param array<string, mixed> $attributes Attribute des <input>
+     */
+    public static function affix(object $field, array $attributes, string $prepend = '', string $append = ''): string
+    {
+        $id = (string) $field->getFieldId();
+        $describedBy = array_filter(explode(' ', (string) ($attributes['aria-describedby'] ?? '')));
+        if ('' !== $prepend) {
+            $describedBy[] = $id . '-prepend';
+        }
+        if ('' !== $append) {
+            $describedBy[] = $id . '-append';
+        }
+        if ([] !== $describedBy) {
+            $attributes['aria-describedby'] = implode(' ', $describedBy);
+        }
+        $input = '<input' . rex_string::buildAttributes($attributes) . '>';
+        if ('' === $prepend && '' === $append) {
+            return $input;
+        }
+
+        return '<div class="yf-affix">'
+            . ('' !== $prepend ? '<span class="yf-affix-text" id="' . $id . '-prepend">' . $prepend . '</span>' : '')
+            . $input
+            . ('' !== $append ? '<span class="yf-affix-text" id="' . $id . '-append">' . $append . '</span>' : '')
+            . '</div>';
+    }
+
+    /** Lesbare Dateigröße, z. B. 2 MB */
+    public static function bytes(int $bytes): string
+    {
+        foreach (['GB' => 1073741824, 'MB' => 1048576, 'KB' => 1024] as $unit => $size) {
+            if ($bytes >= $size) {
+                return str_replace('.', ',', (string) round($bytes / $size, 1)) . ' ' . $unit;
+            }
+        }
+
+        return $bytes . ' B';
+    }
+
     /** Label: Sternchen als Pflichtfeld-Markierung (für Vorleseprogramme ausgeschrieben) */
     public static function label(string $label): string
     {
         $label = (string) preg_replace('~\s*<span class="required">\*</span>~', ' *', $label);
         $label = rtrim($label);
         if (str_ends_with($label, '*')) {
-            $label = rtrim(substr($label, 0, -1)) . ' <span class="yf-required" aria-hidden="true">*</span><span class="yf-sr"> ' . self::text('required') . '</span>';
+            // Leerzeichen als Entität: YForm entfernt bei choice Leerraum an Tag-Grenzen
+            $label = rtrim(substr($label, 0, -1)) . '&#160;<span class="yf-required" aria-hidden="true">*</span><span class="yf-sr">&#32;' . self::text('required') . '</span>';
         }
 
         return $label;

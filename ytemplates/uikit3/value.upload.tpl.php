@@ -1,85 +1,50 @@
 <?php
-
 /**
+ * Datei hochladen: natives Dateifeld (tastaturbedienbar, Dateiname wird angesagt), erlaubte Typen und Größe als Hinweis,
+ * vorhandene Datei mit „Datei löschen“.
+ *
  * @var rex_yform_value_upload $this
- * @psalm-scope-this rex_yform_value_upload
  */
+use FriendsOfRedaxo\UikitCollection\Form;
 
 $unique ??= '';
 $filename ??= '';
 $download_link ??= '';
 $error_messages ??= [];
 $configuration ??= [];
-$allowed_extensions = $configuration['allowed_extensions'] ?? ['*'];
-$allowed_extensions = '*' == $allowed_extensions[0] ? '*' : '.' . implode(',.', $configuration['allowed_extensions']);
+$extensions = $configuration['allowed_extensions'] ?? ['*'];
+$accept = '*' === ($extensions[0] ?? '*') ? '' : '.' . implode(',.', $extensions);
+$maxSize = (int) ($configuration['sizes']['max'] ?? 0);
 
-$notice = [];
-if ('' != $this->getElement('notice')) {
-    $notice[] = rex_i18n::translate($this->getElement('notice'), false);
+$info = [];
+if ('' !== $accept) {
+    $info[] = str_replace('{types}', implode(', ', array_map('strtoupper', $extensions)), Form::text('upload_types'));
 }
-if (isset($this->params['warning_messages'][$this->getId()]) && !$this->params['hide_field_warning_messages']) {
-    $notice[] = '<span class="uk-text-danger">' . rex_i18n::translate($this->params['warning_messages'][$this->getId()], false) . '</span>';
+if ($maxSize > 0 && null !== $this->getElement('sizes') && '' !== (string) $this->getElement('sizes')) {
+    $info[] = str_replace('{size}', Form::bytes($maxSize), Form::text('upload_size'));
 }
-if (count($notice) > 0) {
-    $notice = '<p class="uk-form-help-block uk-text-small">' . implode('<br />', $notice) . '</p>';
-} else {
-    $notice = '';
+$aria = Form::aria($this);
+if ([] !== $info) {
+    $aria['aria-describedby'] = trim(($aria['aria-describedby'] ?? '') . ' ' . $this->getFieldId() . '-info');
 }
-
-$class_group = trim('uk-margin ' . $this->getWarningClass());
-
-$class_label = ['uk-form-label'];
-if ($this->getElement('required')) {
-    $class_label[] = 'uk-form-required';
+$validation = '' === $filename ? Form::validation($this, 'file') : [];
+$attributes = $this->getAttributeArray(['class' => 'yf-file', 'id' => $this->getFieldId(), 'type' => 'file', 'name' => $unique] + ('' !== $accept ? ['accept' => $accept] : []) + $aria + $validation, ['required', 'disabled', 'readonly']);
+if ('' !== $filename) {
+    unset($attributes['required']);
 }
 
-$inputAttributes = [
-    'class' => $this->getWarningClass() ? 'uk-form-danger' : '',
-    'id' => $this->getFieldId(),
-    'type' => 'file',
-    'name' => $unique,
-    'accept' => $allowed_extensions,
-];
-$inputAttributes = $this->getAttributeElements($inputAttributes, ['required', 'disabled', 'readonly']);
+$control = '<div class="yf-upload"><input' . rex_string::buildAttributes($attributes) . '>'
+    . '<button type="button" class="yf-button yf-button--secondary yf-button--small" data-yf-clear="' . $this->getFieldId() . '">' . rex_escape(Form::text('upload_clear')) . '</button></div>'
+    . ([] !== $info ? '<p class="yf-hint" id="' . $this->getFieldId() . '-info">' . rex_escape(implode(' · ', $info)) . '</p>' : '')
+    . '<input type="hidden" name="' . $this->getFieldName('unique') . '" value="' . rex_escape($unique) . '">';
 
-?>
-<div class="<?= $class_group ?>" id="<?= $this->getHTMLId() ?>">
-    <label class="<?= implode(' ', $class_label) ?>" for="<?= $this->getFieldId() ?>"><?= $this->getLabel() ?></label>
-    <div class="uk-form-controls">
-        <div class="uk-inline uk-width-1-1">
-            <div class="uk-flex uk-flex-middle">
-                <div class="uk-width-expand">
-                    <div class="uk-inline uk-width-1-1">
-                        <span class="uk-form-icon" uk-icon="icon: upload"></span>
-                        <input <?= implode(' ', $inputAttributes) ?> />
-                    </div>
-                </div>
-                <div class="uk-margin-small-left">
-                    <button class="uk-button uk-button-default" type="button" onclick="document.getElementById('<?= $this->getFieldId() ?>').value = ''">&times;</button>
-                </div>
-            </div>
-        </div>
-        <?= $notice ?>
-        <input type="hidden" name="<?= $this->getFieldName('unique') ?>" value="<?= rex_escape($unique, 'html') ?>" />
-    </div>
-</div>
-
-<?php
-    if ('' != $filename) {
-        $label = rex_escape($filename);
-
-        if (rex::isBackend() && '' != $download_link) {
-            $label = '<a href="' . $download_link . '">' . $label . '</a>';
-        }
-
-        echo '
-            <div class="uk-margin" id="' . $this->getHTMLId('checkbox') . '">
-                <div class="uk-form-controls uk-form-controls-text">
-                    <label>
-                        <input class="uk-checkbox" type="checkbox" id="' . $this->getFieldId('delete') . '" name="' . $this->getFieldName('delete') . '" value="1" />
-                        <span class="uk-margin-small-left">' . ($error_messages['delete_file'] ?? 'delete-file-msg') . ' "' . $label . '"</span>
-                    </label>
-                </div>
-            </div>';
+if ('' !== $filename) {
+    $name = rex_escape($filename);
+    if (rex::isBackend() && '' !== $download_link) {
+        $name = '<a href="' . $download_link . '">' . $name . '</a>';
     }
-?>
+    $control .= '<div class="yf-upload-current"><p>' . rex_escape(Form::text('upload_current')) . ' <strong>' . $name . '</strong></p>'
+        . '<label class="yf-check" for="' . $this->getFieldId('delete') . '"><input type="checkbox" id="' . $this->getFieldId('delete') . '" name="' . $this->getFieldName('delete') . '" value="1"><span>'
+        . rex_escape((string) ($error_messages['delete_file'] ?? Form::text('upload_delete'))) . '</span></label></div>';
+}
+echo Form::group($this, $control, 'upload');
