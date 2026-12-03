@@ -24,7 +24,7 @@ final class Assets
         return '<script src="' . self::url('forms/uikit-forms.js') . '" defer></script>';
     }
 
-    /** Komponenten, die UIkit fehlt (Combobox mit Suche, Zeichenzähler, Passwort anzeigen, Schalter) */
+    /** Komponenten, die UIkit fehlen (Combobox mit Suche, Zeichenzähler, Passwort anzeigen, Schalter) */
     public static function componentsCss(): string
     {
         return '<link rel="stylesheet" href="' . self::url('components/uikit-neo.css') . '">';

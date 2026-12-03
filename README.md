@@ -12,7 +12,7 @@
 
 ![Formular mit Fehlerliste, Fehlern am Feld und Zeichenzähler](https://raw.githubusercontent.com/FriendsOfREDAXO/uikit_collection/main/.github/screenshots/yform.png)
 
-**Fragmente für UIkit-Komponenten, barrierefreie YForm-Formulare und Komponenten, die UIkit fehlt** – für REDAXO 5.
+**Fragmente für UIkit-Komponenten, barrierefreie YForm-Formulare und Komponenten, die UIkit fehlen** – für REDAXO 5.
 
 **[Demo ansehen](https://friendsofredaxo.github.io/uikit_collection/)** – alle Beispiele zum Ausprobieren, mit Live-Validierung und Combobox.
 
@@ -104,6 +104,25 @@ $yform->setObjectparams('form_ytemplate', 'uikit3,bootstrap');
   z. B. „Bitte füllen Sie „PLZ“ aus.“ Der Server prüft wie gewohnt zusätzlich.
 - Vorname/Nachname, PLZ/Ort und Telefon/E-Mail stehen ab 640 px automatisch nebeneinander (an den Feldnamen erkannt)
 
+**Alle Feldtypen von YForm 4 und 5, die im Frontend sinnvoll sind,** haben eine eigene Vorlage:
+
+| Feldtyp | Ausgabe |
+|---|---|
+| `text`, `email`, `password`, `number`, `integer` | Eingabefeld; `prepend`/`append` bzw. Einheit (`unit`) als Text vor/nach dem Feld, mit dem Feld verbunden |
+| `textarea` | mehrzeilig, mit `maxlength` und `data-uk-counter` als Zeichenzähler |
+| `choice` | Auswahlliste, Optionsfelder oder Kästchen (als `<fieldset>` mit `<legend>`) |
+| `checkbox` | einzelnes Kästchen, z. B. Einwilligung |
+| `date`, `datetime`, `time` | Auswahllisten Tag/Monat/Jahr/Stunde/… als beschriftete Gruppe; Widget `input:date` als Datumsfeld |
+| `upload` | Dateifeld mit erlaubten Typen und Höchstgröße als Hinweis, „Auswahl entfernen“, vorhandene Datei löschen |
+| `signature` | Unterschrift mit Maus, Stift oder Finger (Pointer Events), „Unterschrift löschen“ |
+| `be_manager_relation` | als Auswahlliste (Typ einzeln/mehrfach) |
+| `showvalue`, `be_user`, `uuid` … | nur anzeigen |
+| nicht bearbeitbare Felder | schreibgeschützte Anzeige des Wertes |
+| `fieldset`, `submit`, `resetbutton`, `article` | Gruppe mit Überschrift, Knöpfe, Artikelinhalt |
+
+`hidden`, `csrf` und reine Backend-Widgets (`be_media`, `be_link`, `be_table`, Popup-Relationen) kommen unverändert aus den
+Bootstrap-Vorlagen von YForm.
+
 **Farben** über CSS-Variablen, z. B. im Projekt-CSS:
 
 ```css
@@ -119,7 +138,7 @@ Verfügbar: `--yf-accent`, `--yf-accent-text`, `--yf-text`, `--yf-muted`, `--yf-
 \FriendsOfRedaxo\UikitCollection\Form::$texts['live_required'] = 'Bitte „{label}“ angeben.';
 ```
 
-## Komponenten, die UIkit fehlt
+## Komponenten, die UIkit fehlen
 
 Über `data`-Attribute, ohne weitere Abhängigkeiten. Ohne JavaScript bleiben es normale Formularelemente.
 

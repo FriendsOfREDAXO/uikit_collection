@@ -1,4 +1,4 @@
-/* YForm-Formulare (Vorlagen „uikit3“, FriendsOfRedaxo\UikitForms\Form) – allgemein, Farben über --yf-*.
+/* YForm-Formulare (Vorlagen „uikit3“, FriendsOfRedaxo\UikitCollection\Form) – allgemein, Farben über --yf-*.
    Kontraste nach WCAG 2.2 AA, sichtbarer Fokus, Fehler am Feld. */
 .rex-yform {
     --yf-accent: #1e6fb8;
@@ -21,20 +21,20 @@
     max-width: 46rem;
     color: var(--yf-text);
 }
-.rex-yform > * { grid-column: 1 / -1; min-width: 0; }
-.rex-yform > input[type="hidden"], .rex-yform > script { display: none; }
+.rex-yform > *, .rex-yform > .yf-fieldset > * { grid-column: 1 / -1; min-width: 0; }
+.rex-yform > input[type="hidden"], .rex-yform > script, .yf-fieldset > input[type="hidden"], .yf-fieldset > script { display: none; }
 
 /* Felder paarweise nebeneinander (ab 640 px) */
 @media (min-width: 640px) {
-    .rex-yform > .yf-field:is([id$="-firstname"], [id$="-vorname"], [id$="-lastname"], [id$="-nachname"], [id$="-name"]) { grid-column: span 3; }
+    :is(.rex-yform, .yf-fieldset) > .yf-field:is([id$="-firstname"], [id$="-vorname"], [id$="-lastname"], [id$="-nachname"], [id$="-name"]) { grid-column: span 3; }
     /* Telefon und E-Mail nur als Paar nebeneinander */
-    .rex-yform > .yf-field:is([id$="-phone"], [id$="-telefon"]):has(+ .yf-field:is([id$="-email"], [id$="-e_mail"])),
-    .rex-yform > .yf-field:is([id$="-phone"], [id$="-telefon"]) + .yf-field:is([id$="-email"], [id$="-e_mail"]) { grid-column: span 3; }
-    .rex-yform > .yf-field:is([id$="-zip"], [id$="-plz"]) { grid-column: span 2; }
-    .rex-yform > .yf-field:is([id$="-city"], [id$="-ort"]) { grid-column: span 4; }
+    :is(.rex-yform, .yf-fieldset) > .yf-field:is([id$="-phone"], [id$="-telefon"]):has(+ .yf-field:is([id$="-email"], [id$="-e_mail"])),
+    :is(.rex-yform, .yf-fieldset) > .yf-field:is([id$="-phone"], [id$="-telefon"]) + .yf-field:is([id$="-email"], [id$="-e_mail"]) { grid-column: span 3; }
+    :is(.rex-yform, .yf-fieldset) > .yf-field:is([id$="-zip"], [id$="-plz"]) { grid-column: span 2; }
+    :is(.rex-yform, .yf-fieldset) > .yf-field:is([id$="-city"], [id$="-ort"]) { grid-column: span 4; }
 }
 
-.rex-yform > p.info { margin: 0; color: var(--yf-muted); font-size: .9rem; }
+.rex-yform p.info { margin: 0; color: var(--yf-muted); font-size: .9rem; }
 .rex-yform .required, .yf-required { color: var(--yf-danger); }
 .yf-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -104,5 +104,63 @@
 .yf-button:active { transform: translateY(1px); }
 .yf-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--yf-accent) 45%, transparent); outline-offset: 2px; }
 .yf-button--secondary { background: transparent; color: var(--yf-accent); box-shadow: inset 0 0 0 1px var(--yf-accent); }
+
+/* Text davor/danach (prepend/append, Einheit) */
+.yf-affix { display: flex; align-items: stretch; }
+.yf-affix .yf-input { flex: 1 1 auto; min-width: 0; }
+.yf-affix-text {
+    display: flex; align-items: center; padding: 0 .9rem; border: 1px solid var(--yf-border); background: var(--yf-bg-soft);
+    color: var(--yf-muted); font-size: .95rem; white-space: nowrap;
+}
+.yf-affix-text:first-child { border-right: 0; border-radius: var(--yf-radius) 0 0 var(--yf-radius); }
+.yf-affix-text:last-child { border-left: 0; border-radius: 0 var(--yf-radius) var(--yf-radius) 0; }
+.yf-affix .yf-input:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.yf-affix .yf-input:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+@media (min-width: 640px) { :is(.rex-yform, .yf-fieldset) > .yf-field--short { grid-column: span 3; } }
+
+/* Gruppen aus mehreren Feldern (Datum/Zeit) */
+.yf-group > legend.yf-label { float: left; width: 100%; }
+.yf-group > legend.yf-label + * { clear: both; }
+.yf-datetime { display: flex; flex-wrap: wrap; gap: .6rem; }
+.yf-datetime-part { flex: 0 0 auto; }
+.yf-datetime-part .yf-select { width: auto; min-width: 5.5rem; }
+.yf-datetime-part--year .yf-select { min-width: 7rem; }
+.yf-sublabel { display: block; margin: 0 0 .25rem; color: var(--yf-muted); font-size: .85rem; }
+.yf-field.is-invalid .yf-select { border-color: var(--yf-danger); background-color: var(--yf-danger-bg); }
+.yf-field--multiple .yf-select { background-image: none; padding-right: .9rem; min-height: 8rem; }
+
+/* Datei hochladen */
+.yf-upload { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.yf-file {
+    flex: 1 1 16rem; min-width: 0; padding: .45rem; border: 1px dashed var(--yf-border); border-radius: var(--yf-radius);
+    background: var(--yf-bg); color: var(--yf-text); font: inherit; font-size: .95rem; cursor: pointer;
+}
+.yf-file:hover { border-color: var(--yf-border-hover); }
+.yf-file:focus-visible { outline: 3px solid color-mix(in srgb, var(--yf-accent) 35%, transparent); outline-offset: 1px; border-color: var(--yf-accent); }
+.yf-file::file-selector-button {
+    margin-right: .8rem; padding: .55rem 1rem; border: 0; border-radius: calc(var(--yf-radius) - 2px);
+    background: var(--yf-accent); color: var(--yf-accent-text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.yf-field.is-invalid .yf-file { border-color: var(--yf-danger); background: var(--yf-danger-bg); }
+.yf-upload-current { margin-top: .75rem; padding: .75rem 1rem; border-radius: var(--yf-radius); background: var(--yf-bg-soft); }
+.yf-upload-current p { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+
+/* Unterschrift */
+.yf-signature { position: relative; max-width: 28rem; height: 9rem; border: 1px solid var(--yf-border); border-radius: var(--yf-radius); background: var(--yf-bg); }
+.yf-signature canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; border-radius: inherit; }
+.yf-signature canvas:focus-visible { outline: 3px solid color-mix(in srgb, var(--yf-accent) 35%, transparent); outline-offset: 1px; }
+.yf-signature::after { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: 2rem; border-bottom: 1px solid var(--yf-border); pointer-events: none; }
+.yf-signature-previous { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .25; pointer-events: none; }
+.yf-signature-bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; max-width: 28rem; }
+.yf-field.is-invalid .yf-signature { border-color: var(--yf-danger); }
+
+/* Nur anzeigen */
+.yf-static { padding: .65rem 0; border-bottom: 1px solid var(--yf-border); overflow-wrap: anywhere; }
+.yf-static-list { margin: 0; padding-left: 1.2rem; }
+.yf-field--static > p.yf-label { margin-bottom: 0; }
+.yf-article > :first-child { margin-top: 0; }
+.yf-article > :last-child { margin-bottom: 0; }
+
+.yf-button--small { min-height: 2.5rem; padding: .5rem 1rem; font-size: .95rem; }
 
 @media (prefers-reduced-motion: reduce) { .yf-input, .yf-button { transition: none; } }

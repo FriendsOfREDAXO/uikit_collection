@@ -78,6 +78,73 @@
         });
     }
 
-    function scan() { document.querySelectorAll('form.rex-yform').forEach(init); }
+
+    // Datei-Auswahl zurücksetzen
+    function initClear(root) {
+        root.querySelectorAll('[data-yf-clear]').forEach(function (btn) {
+            if (btn.dataset.yfReady) return;
+            btn.dataset.yfReady = '1';
+            btn.addEventListener('click', function () {
+                var input = document.getElementById(btn.getAttribute('data-yf-clear'));
+                if (!input) return;
+                input.value = '';
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                input.focus();
+            });
+        });
+    }
+
+    // Unterschrift: Pointer Events (Maus, Stift, Finger), scharf bei hoher Pixeldichte
+    function initSignature(root) {
+        root.querySelectorAll('[data-yf-signature]').forEach(function (box) {
+            if (box.dataset.yfReady) return;
+            box.dataset.yfReady = '1';
+            var id = box.getAttribute('data-yf-signature');
+            var canvas = document.getElementById(id);
+            var target = document.getElementById(id + '-data');
+            var clear = document.querySelector('[data-yf-signature-clear="' + id + '"]');
+            if (!canvas || !target) return;
+            var ctx = canvas.getContext('2d');
+            var drawing = false, last = null, dirty = false;
+            function size() {
+                var ratio = window.devicePixelRatio || 1;
+                var rect = canvas.getBoundingClientRect();
+                var data = dirty ? canvas.toDataURL() : null;
+                canvas.width = Math.round(rect.width * ratio);
+                canvas.height = Math.round(rect.height * ratio);
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.strokeStyle = getComputedStyle(box).getPropertyValue('--yf-text') || '#1f2933';
+                if (data) { var img = new Image(); img.onload = function () { ctx.drawImage(img, 0, 0, rect.width, rect.height); }; img.src = data; }
+            }
+            function point(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+            canvas.addEventListener('pointerdown', function (e) {
+                drawing = true; last = point(e); canvas.setPointerCapture(e.pointerId);
+                ctx.beginPath(); ctx.arc(last.x, last.y, 1, 0, Math.PI * 2); ctx.fill();
+            });
+            canvas.addEventListener('pointermove', function (e) {
+                if (!drawing) return;
+                var p = point(e);
+                ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+                last = p; dirty = true;
+            });
+            function end() { if (!drawing) return; drawing = false; if (dirty) { target.value = canvas.toDataURL(); } }
+            canvas.addEventListener('pointerup', end);
+            canvas.addEventListener('pointercancel', end);
+            if (clear) clear.addEventListener('click', function () {
+                ctx.clearRect(0, 0, canvas.width, canvas.height); dirty = false; target.value = '';
+                var prev = box.querySelector('.yf-signature-previous'); if (prev) prev.remove();
+                canvas.focus();
+            });
+            size();
+            window.addEventListener('resize', size);
+        });
+    }
+
+    function scan() {
+        document.querySelectorAll('form.rex-yform').forEach(init);
+        initClear(document);
+        initSignature(document);
+    }
     if (document.readyState !== 'loading') scan(); else document.addEventListener('DOMContentLoaded', scan);
 })();
