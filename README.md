@@ -14,6 +14,8 @@
 
 **Fragmente für UIkit-Komponenten, barrierefreie YForm-Formulare und Komponenten, die UIkit fehlt** – für REDAXO 5.
 
+**[Demo ansehen](https://friendsofredaxo.github.io/uikit_collection/)** – alle Beispiele zum Ausprobieren, mit Live-Validierung und Combobox.
+
 Version 6 ist ein Neuanfang: Das AddOn liefert **kein UIkit mehr mit**. UIkit (CSS und JS, gern ein eigenes Theme)
 bindet das Projekt selbst ein. UIkit Collection Neo ergänzt, was in fast jedem UIkit-Projekt gebraucht wird:
 
