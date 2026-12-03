@@ -1,5 +1,17 @@
 # UIkit Collection Neo
 
+> ⚠️ **Version 6 ist nicht kompatibel mit früheren Versionen.**
+> UIkit Collection Neo ist ein neues AddOn unter altem Namen. Wer von 5.x oder älter aktualisiert, muss Templates und Module anpassen:
+>
+> - UIkit wird **nicht mehr mitgeliefert** – CSS und JS bindet das Projekt selbst ein (auch im Backend).
+> - Entfernt: Theme-Build, Backend-UIkit, die Klasse `uikitCollection` mit allen Methoden und die Fragmente `uikit_*.php`.
+> - Die neuen Fragmente liegen unter `uikit/…` und haben eine eigene API.
+> - Die YForm-Vorlagen heißen weiter `uikit3`, erzeugen aber neues Markup und neue Klassen (`yf-*`).
+>
+> Vor dem Update die Website auf einer Kopie testen. Wer das alte Verhalten braucht, bleibt bei Version 5.
+
+![Formular mit Fehlerliste, Fehlern am Feld und Zeichenzähler](https://raw.githubusercontent.com/FriendsOfREDAXO/uikit_collection/main/.github/screenshots/yform.png)
+
 **Fragmente für UIkit-Komponenten, barrierefreie YForm-Formulare und Komponenten, die UIkit fehlt** – für REDAXO 5.
 
 Version 6 ist ein Neuanfang: Das AddOn liefert **kein UIkit mehr mit**. UIkit (CSS und JS, gern ein eigenes Theme)
@@ -22,10 +34,13 @@ sichtbarer Fokus.
 3. Fertig. Formular-Styles und Komponenten werden automatisch eingebunden, sobald eine Seite sie nutzt
    (abschaltbar, siehe [Assets](#assets)).
 
-> **Von Version 5 kommend:** Die mitgelieferten UIkit-Dateien, das Backend-UIkit, der Theme-Build, `uikitCollection::*`
-> und die Fragmente `uikit_*.php` gibt es nicht mehr. Die neuen Fragmente liegen unter `uikit/…` und haben eine eigene API.
-
 ## Fragmente
+
+![Akkordeon und Tabs](https://raw.githubusercontent.com/FriendsOfREDAXO/uikit_collection/main/.github/screenshots/accordion-tabs.png)
+
+![Karten: ganz verlinkt, mit Weiterlesen, gedämpft](https://raw.githubusercontent.com/FriendsOfREDAXO/uikit_collection/main/.github/screenshots/cards.png)
+
+![Navigation, Brotkrumen, Inhaltsverzeichnis und Hinweise](https://raw.githubusercontent.com/FriendsOfREDAXO/uikit_collection/main/.github/screenshots/navigation.png)
 
 ```php
 use FriendsOfRedaxo\UikitCollection\Fragment;
@@ -106,6 +121,8 @@ Verfügbar: `--yf-accent`, `--yf-accent-text`, `--yf-text`, `--yf-muted`, `--yf-
 
 Über `data`-Attribute, ohne weitere Abhängigkeiten. Ohne JavaScript bleiben es normale Formularelemente.
 
+![Auswahl mit Live-Suche, Passwort anzeigen, Zeichenzähler und Schalter](https://raw.githubusercontent.com/FriendsOfREDAXO/uikit_collection/main/.github/screenshots/components.png)
+
 ```html
 <!-- Auswahl mit Live-Suche (einfach oder multiple) -->
 <select name="land" data-uk-combobox data-placeholder="Bundesland suchen …">…</select>
@@ -141,6 +158,8 @@ use FriendsOfRedaxo\UikitCollection\Assets;
 echo Assets::formCss() . Assets::componentsCss();   // im <head>
 echo Assets::formJs() . Assets::componentsJs();     // vor </body>
 ```
+
+Die Screenshots zeigen das UIkit-Standard-Theme; Farben, Abstände und Schriften kommen aus eurem Theme.
 
 ## Lizenz
 
