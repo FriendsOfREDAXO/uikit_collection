@@ -1,4 +1,4 @@
-/* UIkit Collection Neo – Komponenten, die UIkit fehlt. Ohne Abhängigkeiten, barrierefrei, über data-Attribute:
+/* UIkit Collection Neo – Komponenten, die UIkit fehlen. Ohne Abhängigkeiten, barrierefrei, über data-Attribute:
    - <select data-uk-combobox>            Auswahl mit Live-Suche (einfach und mehrfach), ARIA-Combobox-Muster
    - <textarea|input data-uk-counter>     Zeichenzähler (mit maxlength), Ansage kurz vor dem Limit
    - <input type="password" data-uk-password-toggle>  Passwort anzeigen/verbergen
